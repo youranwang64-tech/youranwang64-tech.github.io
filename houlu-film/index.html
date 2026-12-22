@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101010"><meta name="robots" content="noindex">
+<title>The Thirty-Sixth Passenger · 第三十六人</title>
+<meta name="description" content="An interactive performance and a façade projection at the former film company on Houlu Street in Tong’an.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23a52d23'/%3E%3Cpath fill='%23fff' d='M6 4h3v14H6zM6 16h20v3H6zM7 19h2v9H7zM23 19h2v9h-2z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#101010;-webkit-text-size-adjust:100%}body{margin:0;font-family:Arial,'Helvetica Neue',sans-serif;color:#f8f6f1}main{margin:0 auto;width:min(94vw,1280px, max(64vw, (100svh - 235px) * 1.7778));padding:clamp(21px,4vh,50px) 0 max(26px,env(safe-area-inset-bottom))}header{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}h1{margin:0;font:normal clamp(1.7rem,3.4vw,3.28rem)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.035em}header span{font-family:'Songti SC',STSong,SimSun,serif;letter-spacing:.32em;font-size:clamp(1.13rem,1.8vw,1.65rem);white-space:nowrap}time{font:normal .875rem/1.2 'Courier New',monospace;font-variant-numeric:tabular-nums}
+section{position:relative;background:#000}video{width:100%;display:block;aspect-ratio:16/9;background:#000;object-fit:contain}button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{background:none;border:0;padding:0;text-align:left}button:focus-visible,video:focus-visible,a:focus-visible{outline:2px solid #ffd0a2;outline-offset:3px}#start{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 35%,#0001,#0005)}#start[hidden],#oops[hidden]{display:none}#start svg{width:clamp(60px,7vw,86px);transition:transform .2s}#start:hover svg{transform:scale(1.06)}
+#oops{padding:12px;color:#f9dad4;font-size:1rem;line-height:1.5}nav{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:21px}
+nav button{display:flex;gap:16px;align-items:center;border-top:2px solid #444;padding:12px 0 8px;position:relative}nav button[aria-current="true"]{border-color:#e55941}nav img{width:min(115px,23%);aspect-ratio:16/9;object-fit:cover}nav strong{display:block;font-size:1.08rem;line-height:1.2}nav small{display:block;color:#c6c3bd;font-size:.9rem;line-height:1.25;margin-top:.38em}nav time{margin-left:auto;color:#c6c3bd}nav button[aria-current="true"] time{color:#ff8870}
+footer{display:flex;justify-content:space-between;gap:15px;color:#b9b7b2;font-size:.87rem;line-height:1.5;padding-top:16px;margin-top:13px;border-top:1px solid #333}footer a{text-underline-offset:3px;white-space:nowrap}
+@media(max-width:760px){main{width:100%;padding-top:max(env(safe-area-inset-top),26px)}header,nav,footer{margin-inline:5%}header{flex-direction:column-reverse;align-items:start;gap:9px;margin-bottom:25px}header span{font-size:1.1rem}h1{font-size:clamp(1.68rem,7.6vw,2.6rem)}nav{grid-template-columns:1fr;gap:3px;margin-top:22px}nav button{padding:13px 0;gap:13px}nav img{width:26%}nav strong{font-size:1rem}nav small{font-size:.88rem}footer{font-size:.85rem;align-items:start;margin-top:13px}footer span{max-width:57%}}
+@media(orientation:landscape) and (max-height:530px){main{width:min(100vw,177svh);padding-top:0}header{display:none}}
+</style></head><body>
+<main>
+<header><h1>The Thirty-Sixth Passenger</h1><span lang="zh-Hans">第三十六人</span></header>
+<section aria-label="Film">
+<video id="film" preload="metadata" playsinline webkit-playsinline controls poster="poster.jpg" src="film.mp4" aria-label="The Thirty-Sixth Passenger, 2 minutes and 25 seconds"></video>
+<button id="start" hidden aria-label="Play film"><svg aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#161514" fill-opacity=".77" stroke="white" stroke-width="1.5"/><path d="M32 23 58 40 32 57Z" fill="white"/></svg></button>
+<div id="oops" hidden role="status">Open the <a href="film.mp4">MP4 video</a> directly. <span lang="zh-Hans">可直接打开原片。</span></div>
+</section>
+<nav aria-label="Play a chapter">
+<button data-time="0" aria-current="true"><img src="1697.jpg" alt=""><span><strong>Gameplay</strong><small lang="zh-Hans">游戏实录</small></span><time>00:00</time></button>
+<button data-time="85" aria-current="false"><img src="9285.jpg" alt=""><span><strong>Façade projection</strong><small lang="zh-Hans">立面灯光秀</small></span><time>01:25</time></button>
+</nav><footer><span>Former film company<br>Houlu Street, Tong’an</span><a href="film.mp4">Open MP4 · 02:25</a></footer>
+</main>
+<script>
+const video=document.getElementById('film'),cover=document.getElementById('start'),fail=document.getElementById('oops'),chapters=[...document.querySelectorAll('nav button')];
+const setCurrent=sec=>chapters.forEach((b,i)=>b.setAttribute('aria-current',String(i===Number(sec>=85))));
+let initial=location.hash==='#projection'?85:0;
+function launch(sec){
+  cover.hidden=true;video.controls=true;fail.hidden=true;
+  if(sec!==null){try{video.currentTime=sec}catch(e){video.addEventListener('loadedmetadata',()=>video.currentTime=sec,{once:true})}setCurrent(sec)}
+  video.play().catch(error=>{if(error.name!=='AbortError'&&error.name!=='NotAllowedError')fail.hidden=false});
+}
+video.controls=false;cover.hidden=false;
+if(initial){setCurrent(85);const seek=()=>{if(!cover.hidden)video.currentTime=85.6};if(video.readyState)seek();else video.addEventListener('loadedmetadata',seek,{once:true});}
+cover.onclick=()=>launch(initial);
+for(const b of chapters)b.addEventListener('click',()=>{initial=Number(b.dataset.time);launch(initial);history.replaceState(null,'',initial?'#projection':'#game')});
+video.addEventListener('play',()=>{cover.hidden=true;video.controls=true;fail.hidden=true});
+video.addEventListener('timeupdate',()=>setCurrent(video.currentTime));
+video.addEventListener('error',()=>{fail.hidden=false;cover.hidden=true;video.controls=true});
+video.addEventListener('ended',()=>{initial=0;cover.hidden=false;video.controls=false;setCurrent(0)});
+</script></body></html>
